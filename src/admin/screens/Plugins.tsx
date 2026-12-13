@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent } from "react";
-import { Bot, Eye, FileJson, KeyRound, Plus, Power, RefreshCw, Sparkles, Trash2, Upload } from "lucide-react";
+import { Bot, Eye, KeyRound, Plus, Power, RefreshCw, Sparkles, Trash2, Upload } from "lucide-react";
 import { api, apiSensitive, errorMessage } from "../api";
 import type { AiGenerationResult, PluginView } from "../types";
 import { useAsync } from "../hooks";
@@ -44,7 +44,6 @@ export function PluginsScreen() {
   const [licenseBusy, setLicenseBusy] = useState(false);
 
   const [detail, setDetail] = useState<PluginView | null>(null);
-  const [manifestTarget, setManifestTarget] = useState<PluginView | null>(null);
   const [toDelete, setToDelete] = useState<PluginView | null>(null);
   const [purge, setPurge] = useState(false);
 
@@ -227,9 +226,6 @@ export function PluginsScreen() {
                     <IconButton label="Details" onClick={() => setDetail(plugin)}>
                       <Eye size={15} />
                     </IconButton>
-                    <IconButton label="Manifest" onClick={() => setManifestTarget(plugin)}>
-                      <FileJson size={15} />
-                    </IconButton>
                     <IconButton
                       label="Delete"
                       className="is-danger"
@@ -391,19 +387,6 @@ export function PluginsScreen() {
             )}
           </>
         ) : null}
-      </Modal>
-
-      <Modal
-        open={Boolean(manifestTarget)}
-        title={`Manifest · ${manifestTarget?.slug ?? ""}`}
-        onClose={() => setManifestTarget(null)}
-        wide
-      >
-        {manifestTarget?.manifest ? (
-          <pre className="plugin-manifest-pre">{JSON.stringify(manifestTarget.manifest, null, 2)}</pre>
-        ) : (
-          <p className="muted small">No manifest stored.</p>
-        )}
       </Modal>
 
       <Modal
