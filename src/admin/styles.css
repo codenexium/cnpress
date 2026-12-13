@@ -773,6 +773,10 @@ table.data-table {
   inset: 0;
   background: rgba(15, 23, 42, 0.5);
   display: grid;
+  /* A fixed single column keeps the dialog centred in the viewport. Without it
+     the implicit column grows to the max-content width of long, unbreakable
+     content (manifest JSON) and the dialog is laid out off-screen. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 1rem;
   z-index: 100;
@@ -783,6 +787,7 @@ table.data-table {
   background: var(--surface);
   border-radius: 1rem;
   width: min(100%, 540px);
+  min-width: 0;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -812,6 +817,7 @@ table.data-table {
 .modal-body {
   padding: 1.25rem;
   overflow-y: auto;
+  min-width: 0;
 }
 
 .modal-foot {
@@ -1019,6 +1025,7 @@ table.data-table {
   overflow: auto;
   font-size: 0.75rem;
   max-height: 420px;
+  max-width: 100%;
 }
 
 /* Plugin list rows keep their actions pinned to the same top-right corner no
