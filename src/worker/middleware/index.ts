@@ -62,7 +62,9 @@ export const securityHeaders = createMiddleware<AppEnv>(async (c, next) => {
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self' https:",
-      "frame-src 'self' https:",
+      // Admin dry-run previews and plugin previews render author HTML from
+      // data:/blob: URLs, so those schemes must be allowed as frame sources.
+      "frame-src 'self' https: data: blob:",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
