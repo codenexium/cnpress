@@ -20,7 +20,7 @@ export interface AiModelListResult {
 
 const CACHE_TTL_SECONDS = 6 * 60 * 60;
 const GITHUB_HEADERS = {
-  "user-agent": "cfpress-model-catalog",
+  "user-agent": "cnpress-model-catalog",
   accept: "application/vnd.github+json",
 };
 
@@ -240,7 +240,7 @@ export async function listAiModels(env: Env, provider: AiProvider, force = false
   const result: AiModelListResult = {
     provider,
     models: sortModels(models.length ? models : FALLBACK_MODELS[provider]),
-    source: source || "CFPress recommended models",
+    source: source || "CNPress recommended models",
     refreshedAt: Date.now(),
     cached: false,
     warning,

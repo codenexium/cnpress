@@ -67,7 +67,7 @@ export async function fetchReleaseManifest(env: Env, overrideUrl = ""): Promise<
   const { response, bytes } = await fetchOutbound(url, {
     headers: {
       accept: "application/json",
-      "user-agent": `CFPress/${env.CFPRESS_VERSION ?? "0.1.0"}`,
+      "user-agent": `CNPress/${env.CNPRESS_VERSION ?? "0.1.0"}`,
       "cache-control": "no-cache",
     },
     maxBytes: 1024 * 1024,
@@ -90,7 +90,7 @@ export async function fetchReleaseManifest(env: Env, overrideUrl = ""): Promise<
 }
 
 export async function checkForUpdate(env: Env, overrideUrl = ""): Promise<ReleaseCheck> {
-  const currentVersion = env.CFPRESS_VERSION ?? "0.1.0";
+  const currentVersion = env.CNPRESS_VERSION ?? "0.1.0";
   const manifest = await fetchReleaseManifest(env, overrideUrl);
   const type = updateType(currentVersion, manifest.version);
   return {
@@ -119,7 +119,7 @@ interface CloudflareConfig {
 async function cloudflareConfig(env: Env): Promise<CloudflareConfig> {
   const config = await getUpdateConfig(env);
   const accountId = config.cloudflareAccountId;
-  const workerName = config.workerName || env.CF_VERSION_METADATA?.tag || "cfpress";
+  const workerName = config.workerName || env.CF_VERSION_METADATA?.tag || "cnpress";
   if (!accountId || !config.cloudflareApiToken) {
     throw new AppError(
       400,
@@ -293,12 +293,12 @@ export async function applyUpdate(
   options: { automatic?: boolean } = {},
 ): Promise<ApplyResult> {
   const manifest = releaseManifestSchema.parse(manifestInput);
-  const currentVersion = env.CFPRESS_VERSION ?? "0.1.0";
+  const currentVersion = env.CNPRESS_VERSION ?? "0.1.0";
   if (compareVersions(manifest.version, currentVersion) <= 0) {
     throw new AppError(409, "not_newer", `Version ${manifest.version} is not newer than ${currentVersion}`);
   }
   if (manifest.min_version && compareVersions(currentVersion, manifest.min_version) < 0) {
-    throw new AppError(409, "update_requires_minimum", `This release requires CFPress ${manifest.min_version} or newer`);
+    throw new AppError(409, "update_requires_minimum", `This release requires CNPress ${manifest.min_version} or newer`);
   }
 
   const config = await cloudflareConfig(env);
@@ -395,8 +395,8 @@ export async function applyUpdate(
     try {
       await sendEmail(env, {
         to: await getSetting<string>(env, "admin_email", ""),
-        subject: `CFPress updated to ${manifest.version}`,
-        html: `<p>CFPress was updated from ${currentVersion} to ${manifest.version}.</p><p>A pre-update snapshot was saved as <code>${snapshot.id}</code>.</p>`,
+        subject: `CNPress updated to ${manifest.version}`,
+        html: `<p>CNPress was updated from ${currentVersion} to ${manifest.version}.</p><p>A pre-update snapshot was saved as <code>${snapshot.id}</code>.</p>`,
         kind: "update",
       });
     } catch {
@@ -530,7 +530,7 @@ export async function updateHistory(env: Env): Promise<Array<Record<string, unkn
 }
 
 export async function currentVersion(env: Env): Promise<string> {
-  return (await getSetting<string>(env, "installed_version", "")) || env.CFPRESS_VERSION || "0.1.0";
+  return (await getSetting<string>(env, "installed_version", "")) || env.CNPRESS_VERSION || "0.1.0";
 }
 
 export async function originFor(env: Env): Promise<string> {

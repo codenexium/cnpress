@@ -1,4 +1,4 @@
--- CFPress core schema.
+-- CNPress core schema.
 -- All timestamps are Unix milliseconds. JSON documents are stored as TEXT.
 
 CREATE TABLE IF NOT EXISTS settings (
@@ -320,7 +320,7 @@ CREATE TABLE IF NOT EXISTS ai_generations (
 );
 
 INSERT INTO settings (key, value, updated_at) VALUES
-  ('site_name', '"CFPress"', 0),
+  ('site_name', '"CNPress"', 0),
   ('site_tagline', '"A faster, theme-free site built on Cloudflare."', 0),
   ('site_description', '""', 0),
   ('site_url', '""', 0),

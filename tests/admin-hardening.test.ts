@@ -16,7 +16,7 @@ async function getCookie(res: Response, name: string): Promise<string | null> {
 }
 
 function authHeaders(): Record<string, string> {
-  return { "x-cfpress-csrf": csrfToken, Cookie: sessionCookie, "Content-Type": "application/json" };
+  return { "x-cnpress-csrf": csrfToken, Cookie: sessionCookie, "Content-Type": "application/json" };
 }
 
 function bearer(key: string): Record<string, string> {
@@ -60,9 +60,9 @@ describe("Admin hardening", () => {
     expect(res.status).toBe(201);
     const data = (await res.json()) as { data: { session: { csrf: string } } };
     csrfToken = data.data.session.csrf;
-    const cookie = await getCookie(res, "cfpress_session");
+    const cookie = await getCookie(res, "cnpress_session");
     expect(cookie).toBeTruthy();
-    sessionCookie = `cfpress_session=${cookie}`;
+    sessionCookie = `cnpress_session=${cookie}`;
 
     const owner = await env.DB.prepare("SELECT id FROM users WHERE email = ?")
       .bind(OWNER_EMAIL)
@@ -190,7 +190,7 @@ describe("Admin hardening", () => {
   });
 
   it("sensitive actions require a fresh step-up, and email OTP elevates the session", async () => {
-    const token = sessionCookie.replace("cfpress_session=", "");
+    const token = sessionCookie.replace("cnpress_session=", "");
     const key = `session:${await sha256Hex(token)}`;
     const session = await env.KV.get<Record<string, unknown>>(key, "json");
     expect(session).toBeTruthy();

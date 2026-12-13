@@ -243,8 +243,8 @@ async function createComponentRevision(env: AppEnv["Bindings"], component: Compo
 }
 
 function assertAllowedPath(path: string, slug: string): void {
-  if (RESERVED_PATHS.has(path)) throw new AppError(400, "reserved_path", `${path} is reserved by CFPress`);
-  if (RESERVED_SLUGS.has(slug)) throw new AppError(400, "reserved_slug", `${slug} is reserved by CFPress`);
+  if (RESERVED_PATHS.has(path)) throw new AppError(400, "reserved_path", `${path} is reserved by CNPress`);
+  if (RESERVED_SLUGS.has(slug)) throw new AppError(400, "reserved_slug", `${slug} is reserved by CNPress`);
 }
 
 const siteSettingsSchema = z.object({

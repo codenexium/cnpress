@@ -93,7 +93,7 @@ function parseBody(body: string, raw: string): { kind: TagKind; key: string; att
     : { kind: "plugin", key };
 }
 
-/** Parses the CFPress mustache tag grammar. Throws on malformed tags. */
+/** Parses the CNPress mustache tag grammar. Throws on malformed tags. */
 export function parseTags(source: string): TagToken[] {
   const tags: TagToken[] = [];
   for (const match of source.matchAll(TAG_PATTERN)) {

@@ -1,9 +1,9 @@
 {
-  "name": "cfpress",
+  "name": "cnpress",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "CFPress — a 100% Cloudflare-native, theme-free, AI-native CMS.",
+  "description": "CNPress — a 100% Cloudflare-native, theme-free, AI-native CMS.",
   "license": "MIT",
   "author": "Code Nexium",
   "packageManager": "pnpm@11.24.0",
@@ -15,7 +15,7 @@
       "SETUP_TOKEN": {
         "description": "One-time token for `/admin/setup`. Generate with `node -e \"console.log(require('crypto').randomUUID()+require('crypto').randomUUID())\"`."
       },
-      "CFPRESS_ENCRYPTION_KEY": {
+      "CNPRESS_ENCRYPTION_KEY": {
         "description": "32-byte base64 key used to encrypt provider credentials at rest. Generate with `node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\"`."
       }
     }

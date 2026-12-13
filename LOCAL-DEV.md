@@ -1,10 +1,10 @@
-# Run CFPress locally (and test plugin installation)
+# Run CNPress locally (and test plugin installation)
 
 This guide runs the full stack locally — Worker, D1, KV, and the admin UI — with
 Cloudflare bindings simulated by Wrangler. Nothing is deployed and no Cloudflare
 login is needed.
 
-Everything below runs from the `cfpress-main/` directory.
+Everything below runs from the `cnpress-main/` directory.
 
 ---
 
@@ -12,7 +12,7 @@ Everything below runs from the `cfpress-main/` directory.
 
 - Node.js 20 or newer
 - pnpm (`corepack enable` if it is not installed)
-- `.dev.vars` in `cfpress-main/` (it already exists in this repo; otherwise copy
+- `.dev.vars` in `cnpress-main/` (it already exists in this repo; otherwise copy
   `.dev.vars.example` to `.dev.vars`)
 
 ---
@@ -20,7 +20,7 @@ Everything below runs from the `cfpress-main/` directory.
 ## 1. Install dependencies and create the dev config (once)
 
 ```bash
-cd cfpress-main
+cd cnpress-main
 pnpm install
 ```
 
@@ -103,7 +103,7 @@ failures are also logged under `PLUGIN_UPLOAD_UNZIP_ERROR` or
 `PLUGIN_UPLOAD_INSTALL_ERROR`.
 
 > After editing files under `../plugin/contact-forms/`, rebuild
-> `../plugin/contact-forms-plugin.zip` with `cfpress-plugin.json`, `admin/`, and `form.js`
+> `../plugin/contact-forms-plugin.zip` with `cnpress-plugin.json`, `admin/`, and `form.js`
 > at the archive root. The old ZIP is not updated automatically.
 
 ---
@@ -142,13 +142,13 @@ Expected keys include:
 Open http://localhost:8787/admin/plugins/contact-forms
 
 The plugin panel should render the Contact Forms admin UI from
-`/_cfpress/plugin-admin/contact-forms/index.html` (Forms / Submissions /
+`/_cnpress/plugin-admin/contact-forms/index.html` (Forms / Submissions /
 Settings tabs), **not** the site's 404 page.
 
 ### Static plugin asset
 
 ```bash
-curl -I http://localhost:8787/_cfpress/plugin-assets/contact-forms/form.js
+curl -I http://localhost:8787/_cnpress/plugin-assets/contact-forms/form.js
 ```
 
 Expected: `200` with `content-type: application/javascript`.
@@ -168,7 +168,7 @@ Create a form (admin endpoint, needs session + CSRF):
 SESSION=$(curl -s -c /tmp/cookie.txt http://localhost:8787/api/auth/session)
 CSRF=$(echo "$SESSION" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).data.csrf))")
 curl -s -b /tmp/cookie.txt -X POST http://localhost:8787/api/plugins/contact-forms/forms \
-  -H "content-type: application/json" -H "x-cfpress-csrf: $CSRF" \
+  -H "content-type: application/json" -H "x-cnpress-csrf: $CSRF" \
   -d '{"slug":"contact","name":"Contact","description":"","settings":"{}"}'
 ```
 

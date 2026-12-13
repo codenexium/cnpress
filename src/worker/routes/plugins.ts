@@ -422,7 +422,7 @@ async function executeEndpoint(c: Context<AppEnv>, slug: string, path: string): 
       }
       const response = await fetchOutbound(url, {
         method: "POST",
-        headers: { "content-type": "application/json", "user-agent": `CFPress-Plugin/${slug}` },
+        headers: { "content-type": "application/json", "user-agent": `CNPress-Plugin/${slug}` },
         body: payload,
         readBody: false,
         timeoutMs: 10_000,
@@ -556,12 +556,12 @@ export function registerPluginRoutes(app: Hono<AppEnv>): void {
         throw new AppError(400, "invalid_plugin", "The plugin package is not a valid ZIP archive");
       }
       if (oversized) throw new AppError(413, "too_large", "The expanded plugin package exceeds 15 MB");
-      const entry = Object.entries(files).find(([name]) => name.endsWith("cfpress-plugin.json"));
-      if (!entry) throw new AppError(400, "invalid_plugin", "The archive does not contain cfpress-plugin.json");
+      const entry = Object.entries(files).find(([name]) => name.endsWith("cnpress-plugin.json"));
+      if (!entry) throw new AppError(400, "invalid_plugin", "The archive does not contain cnpress-plugin.json");
       try {
         manifest = JSON.parse(new TextDecoder().decode(entry[1]));
       } catch {
-        throw new AppError(400, "invalid_plugin", "cfpress-plugin.json is not valid JSON");
+        throw new AppError(400, "invalid_plugin", "cnpress-plugin.json is not valid JSON");
       }
     } else {
       const body = (await c.req.json()) as { manifest?: unknown } & Record<string, unknown>;
@@ -590,7 +590,7 @@ export function registerPluginRoutes(app: Hono<AppEnv>): void {
     if (files) {
       const promises: Array<Promise<void>> = [];
       for (const [name, data] of Object.entries(files)) {
-        if (name.endsWith("cfpress-plugin.json")) continue;
+        if (name.endsWith("cnpress-plugin.json")) continue;
         const normalized = name.replace(/^\/+/, "");
         const arrayBuffer = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer;
         if (normalized.startsWith("admin/")) {
@@ -689,12 +689,12 @@ export function registerPluginRoutes(app: Hono<AppEnv>): void {
   });
 
   // Serve plugin admin HTML (iframe admin UI) from KV: plugin-admin:<slug>:<path>
-  app.get("/_cfpress/plugin-admin/:slug/*", async (c) => {
+  app.get("/_cnpress/plugin-admin/:slug/*", async (c) => {
     const slug = c.req.param("slug");
     const plugin = await getActivePlugin(c.env, slug);
     if (!plugin) throw new AppError(404, "plugin_not_found", "Plugin not found or disabled");
     const url = new URL(c.req.url);
-    const prefix = `/_cfpress/plugin-admin/${slug}`;
+    const prefix = `/_cnpress/plugin-admin/${slug}`;
     const assetPath = url.pathname.slice(prefix.length) || "/index.html";
     const key = `plugin-admin:${slug}${assetPath}`;
     const value = await c.env.KV.get(key, "arrayBuffer");
@@ -719,12 +719,12 @@ export function registerPluginRoutes(app: Hono<AppEnv>): void {
   });
 
   // Serve plugin static assets (CSS, JS, images) from KV: plugin-asset:<slug>:<path>
-  app.get("/_cfpress/plugin-assets/:slug/*", async (c) => {
+  app.get("/_cnpress/plugin-assets/:slug/*", async (c) => {
     const slug = c.req.param("slug");
     const plugin = await getActivePlugin(c.env, slug);
     if (!plugin) throw new AppError(404, "plugin_not_found", "Plugin not found or disabled");
     const url = new URL(c.req.url);
-    const prefix = `/_cfpress/plugin-assets/${slug}`;
+    const prefix = `/_cnpress/plugin-assets/${slug}`;
     const assetPath = url.pathname.slice(prefix.length) || "/";
     const key = `plugin-asset:${slug}${assetPath}`;
     const value = await c.env.KV.get(key, "arrayBuffer");

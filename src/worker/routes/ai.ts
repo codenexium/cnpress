@@ -15,8 +15,8 @@ import { listAiModels } from "../services/model-catalog";
 import { installPlugin } from "../services/plugins";
 
 function assertAllowedPath(path: string, slug: string): void {
-  if (RESERVED_PATHS.has(path)) throw new AppError(409, "reserved_path", `${path} is reserved by CFPress`);
-  if (RESERVED_SLUGS.has(slug)) throw new AppError(409, "reserved_slug", `${slug} is reserved by CFPress`);
+  if (RESERVED_PATHS.has(path)) throw new AppError(409, "reserved_path", `${path} is reserved by CNPress`);
+  if (RESERVED_SLUGS.has(slug)) throw new AppError(409, "reserved_slug", `${slug} is reserved by CNPress`);
 }
 
 async function createPageDraft(

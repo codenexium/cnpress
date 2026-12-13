@@ -41,7 +41,7 @@ export async function resolveDevUser(env: Env, c: Context<AppEnv>): Promise<User
 
   if (!user) {
     user = await createUser(env, {
-      email: "dev@cfpress.local",
+      email: "dev@cnpress.local",
       name: "Local Developer",
       role: "owner",
     });
@@ -52,7 +52,7 @@ export async function resolveDevUser(env: Env, c: Context<AppEnv>): Promise<User
     // Intentionally leave canonical_host empty so public routes do not redirect
     // localhost/127.0.0.1 requests to an https canonical host.
     await Promise.all([
-      setSetting(env, "site_name", "CFPress Dev"),
+      setSetting(env, "site_name", "CNPress Dev"),
       setSetting(env, "site_url", origin),
       setSetting(env, "security", { sessionDays: 30 }),
       setSetting(env, "setup_complete", true),

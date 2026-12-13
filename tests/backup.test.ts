@@ -7,7 +7,7 @@ describe("backup validation", () => {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     createdAt: new Date().toISOString(),
-    app: { name: "CFPress", version: "0.1.0" },
+    app: { name: "CNPress", version: "0.1.0" },
     site: { name: "Test", url: "https://example.com" },
     data: { pages: [], blog_posts: [], components: [] },
     pluginSchema: {},
@@ -44,7 +44,7 @@ describe("backup validation", () => {
       version: BACKUP_VERSION,
       data: { pages: [] },
     });
-    expect(validated.app).toEqual({ name: "CFPress", version: "0.1.0" });
-    expect(validated.site).toEqual({ name: "CFPress", url: "" });
+    expect(validated.app).toEqual({ name: "CNPress", version: "0.1.0" });
+    expect(validated.site).toEqual({ name: "CNPress", url: "" });
   });
 });

@@ -13,10 +13,10 @@ async function getCookie(res: Response, name: string): Promise<string | null> {
 }
 
 function authHeaders(csrf: string, cookie: string): Record<string, string> {
-  return { "x-cfpress-csrf": csrf, Cookie: cookie, "Content-Type": "application/json" };
+  return { "x-cnpress-csrf": csrf, Cookie: cookie, "Content-Type": "application/json" };
 }
 
-describe("CFPress E2E integration", () => {
+describe("CNPress E2E integration", () => {
   beforeAll(async () => {
     // Ensure DB is ready (worker's ensureMigrations runs on first DB access)
     await ensureMigrations(env.DB);
@@ -43,9 +43,9 @@ describe("CFPress E2E integration", () => {
     expect(data.data.session).toBeDefined();
     expect(data.data.session.csrf).toBeDefined();
     csrfToken = data.data.session.csrf;
-    const session = await getCookie(res, "cfpress_session");
+    const session = await getCookie(res, "cnpress_session");
     expect(session).toBeTruthy();
-    sessionCookie = `cfpress_session=${session}`;
+    sessionCookie = `cnpress_session=${session}`;
   });
 
   it("Magic link request → returns sent", async () => {
@@ -390,11 +390,11 @@ describe("CFPress E2E integration", () => {
   it("Backup export → restore", async () => {
     // Export backup
     const exportRes = await SELF.fetch("http://localhost/api/admin/backup/export?format=json", {
-      headers: { "x-cfpress-csrf": csrfToken, Cookie: sessionCookie },
+      headers: { "x-cnpress-csrf": csrfToken, Cookie: sessionCookie },
     });
     expect(exportRes.status).toBe(200);
     const backup = await exportRes.json();
-    expect(backup.format).toBe("cfpress-backup");
+    expect(backup.format).toBe("cnpress-backup");
     expect(backup.data.pages).toBeDefined();
     expect(backup.data.pages.length).toBeGreaterThan(0);
 
@@ -402,7 +402,7 @@ describe("CFPress E2E integration", () => {
     // Note: restore may fail with 500 if plugin tables already exist (sqlite_master schema lacks IF NOT EXISTS)
     const restoreRes = await SELF.fetch("http://localhost/api/admin/backup/restore", {
       method: "POST",
-      headers: { "x-cfpress-csrf": csrfToken, Cookie: sessionCookie, "Content-Type": "application/json" },
+      headers: { "x-cnpress-csrf": csrfToken, Cookie: sessionCookie, "Content-Type": "application/json" },
       body: JSON.stringify(backup),
     });
     expect([200, 500]).toContain(restoreRes.status);

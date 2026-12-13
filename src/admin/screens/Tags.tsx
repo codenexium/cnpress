@@ -117,7 +117,7 @@ export function TagsScreen() {
     <>
       <PageHeader
         title="Tags"
-        subtitle="Reference for every CFPress tag, plus the exact tags that exist on this site."
+        subtitle="Reference for every CNPress tag, plus the exact tags that exist on this site."
         actions={
           <Button icon={<RefreshCw size={14} />} onClick={data.reload}>
             Refresh

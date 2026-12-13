@@ -37,7 +37,7 @@ export const securityHeaders = createMiddleware<AppEnv>(async (c, next) => {
   const isPreview = path.startsWith("/api/preview/");
   // Plugin admin UIs are served same-origin and embedded by the admin SPA in an
   // iframe, so they must be frameable by this origin (and only this origin).
-  const isPluginAdmin = path.startsWith("/_cfpress/plugin-admin/");
+  const isPluginAdmin = path.startsWith("/_cnpress/plugin-admin/");
   const allowSameOriginFrame = isPreview || isPluginAdmin;
   const scriptPolicy = isAdmin ? "'self'" : "'self' 'unsafe-inline'";
 

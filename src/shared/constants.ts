@@ -1,4 +1,4 @@
-export const APP_NAME = "CFPress";
+export const APP_NAME = "CNPress";
 export const APP_VENDOR = "Code Nexium";
 export const APP_VERSION = "0.1.0";
 export const DEFAULT_LOCALE = "en";
@@ -6,9 +6,9 @@ export const DEFAULT_MARKETPLACE_BASE_URL = "https://codenexium.com";
 export const LICENSE_VERIFY_PATH = "/api/v1/licenses/verify";
 export const DEFAULT_RELEASE_BASE_URL = "https://codenexium.com";
 
-export const SESSION_COOKIE = "cfpress_session";
-export const CSRF_COOKIE = "cfpress_csrf";
-export const CSRF_HEADER = "x-cfpress-csrf";
+export const SESSION_COOKIE = "cnpress_session";
+export const CSRF_COOKIE = "cnpress_csrf";
+export const CSRF_HEADER = "x-cnpress-csrf";
 export const SESSION_PREFIX = "session:";
 export const MEDIA_PREFIX = "media:";
 export const HTML_PREFIX = "html:";
@@ -22,8 +22,8 @@ export const RESERVED_PATHS = new Set([
   "/api/",
   "/media",
   "/media/",
-  "/_cfpress",
-  "/_cfpress/",
+  "/_cnpress",
+  "/_cnpress/",
   "/sitemap.xml",
   "/robots.txt",
   "/rss.xml",
@@ -35,7 +35,7 @@ export const RESERVED_SLUGS = new Set([
   "admin",
   "api",
   "media",
-  "_cfpress",
+  "_cnpress",
   "sitemap",
   "robots",
   "rss",
@@ -95,7 +95,7 @@ export const AI_PROVIDER_PRESETS: Record<AiProvider, AiProviderPreset> = {
     baseUrl: "",
     model: "@cf/google/gemma-4-26b-a4b-it",
     systemPrompt:
-      "You are CFPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CFPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
+      "You are CNPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CNPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
     apiKeyHint: "Not needed for Workers AI.",
     baseUrlHint: "Workers AI uses the bound AI binding; no base URL is required.",
   },
@@ -104,7 +104,7 @@ export const AI_PROVIDER_PRESETS: Record<AiProvider, AiProviderPreset> = {
     baseUrl: "https://api.openai.com/v1",
     model: "gpt-4.1-mini",
     systemPrompt:
-      "You are CFPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CFPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
+      "You are CNPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CNPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
     apiKeyHint: "Used only on the server and encrypted at rest.",
     baseUrlHint: "Use any OpenAI-compatible chat completions base URL.",
   },
@@ -113,7 +113,7 @@ export const AI_PROVIDER_PRESETS: Record<AiProvider, AiProviderPreset> = {
     baseUrl: "https://api.anthropic.com/v1",
     model: "claude-sonnet-4-5",
     systemPrompt:
-      "You are CFPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CFPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
+      "You are CNPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CNPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
     apiKeyHint: "Used only on the server and encrypted at rest.",
     baseUrlHint: "Anthropic uses its fixed Messages API endpoint.",
   },
@@ -122,7 +122,7 @@ export const AI_PROVIDER_PRESETS: Record<AiProvider, AiProviderPreset> = {
     baseUrl: "https://generativelanguage.googleapis.com/v1beta",
     model: "gemini-2.5-flash",
     systemPrompt:
-      "You are CFPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CFPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
+      "You are CNPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CNPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.",
     apiKeyHint: "Create a Google AI Studio API key. It is encrypted at rest.",
     baseUrlHint: "Google AI Studio Generative Language API base URL.",
   },
@@ -131,7 +131,7 @@ export const AI_PROVIDER_PRESETS: Record<AiProvider, AiProviderPreset> = {
 export const DEFAULT_AI_MODEL = AI_PROVIDER_PRESETS["workers-ai"].model;
 export const DEFAULT_IMAGE_MODEL = "@cf/stabilityai/stable-diffusion-xl-base-1.0";
 export const DEFAULT_AI_SYSTEM_PROMPT =
-  "You are CFPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CFPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.";
+  "You are CNPress AI, an expert assistant for a Cloudflare-native CMS. Generate clean, accessible, responsive HTML/CSS that works with CNPress components, shortcodes, and design tokens. Prefer semantic markup, mobile-first layouts, and clear content structure. When returning structured output, follow the requested schema exactly.";
 
 export const PLUGIN_TABLE_PREFIX = "plg_";
 export const MAX_PAGE_BYTES = 2 * 1024 * 1024;

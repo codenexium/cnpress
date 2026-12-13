@@ -274,7 +274,7 @@ export function PluginsScreen() {
           <TextInput value={licenseKey} onChange={(event) => setLicenseKey(event.target.value)} placeholder="Optional" />
         </Field>
         <p className="small muted">
-          ZIP packages must contain <span className="inline-code">cfpress-plugin.json</span> at the root. Max 5 MB,
+          ZIP packages must contain <span className="inline-code">cnpress-plugin.json</span> at the root. Max 5 MB,
           15 MB expanded.
         </p>
       </Modal>

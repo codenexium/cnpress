@@ -73,8 +73,10 @@ export function fromUtf8(value: ArrayBuffer | Uint8Array): string {
 }
 
 async function importEncryptionKey(env: Env): Promise<CryptoKey> {
-  const raw = env.CFPRESS_ENCRYPTION_KEY;
-  if (!raw) throw new Error("CFPRESS_ENCRYPTION_KEY is not configured");
+  // One-release bridge: installations upgraded from the pre-rename build still
+  // hold their key under the old binding name.
+  const raw = env.CNPRESS_ENCRYPTION_KEY ?? env.CFPRESS_ENCRYPTION_KEY;
+  if (!raw) throw new Error("CNPRESS_ENCRYPTION_KEY is not configured");
   let keyBytes: Uint8Array;
   try {
     keyBytes = base64UrlDecode(raw);

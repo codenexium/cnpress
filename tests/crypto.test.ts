@@ -13,7 +13,7 @@ import {
   sha256Hex,
 } from "../src/worker/lib/crypto";
 
-const TEST_ENV = { CFPRESS_ENCRYPTION_KEY: "dGVzdC1rZXktMTIzNDU2Nzg5MGFiY2RlZg==" } as unknown as import("../src/worker/env").Env; // 32 bytes base64
+const TEST_ENV = { CNPRESS_ENCRYPTION_KEY: "dGVzdC1rZXktMTIzNDU2Nzg5MGFiY2RlZg==" } as unknown as import("../src/worker/env").Env; // 32 bytes base64
 
 describe("crypto", () => {
   it("round-trips base64url encoding", () => {
@@ -25,7 +25,7 @@ describe("crypto", () => {
   });
 
   it("round-trips base64 to bytes", () => {
-    const original = "CFPress \u2014 test \u2713";
+    const original = "CNPress \u2014 test \u2713";
     const encoded = base64UrlEncode(original);
     const decoded = new TextDecoder().decode(base64ToBytes(encoded));
     expect(decoded).toBe(original);
@@ -76,7 +76,7 @@ describe("crypto", () => {
 
   it("rejects ciphertext with wrong key", async () => {
     const ciphertext = await encryptSecret(TEST_ENV, "super-secret");
-    const wrongEnv = { CFPRESS_ENCRYPTION_KEY: "ZGlmZmVyZW50LWtleS0xMjM0NTY3ODkwYWJjZGVm" };
+    const wrongEnv = { CNPRESS_ENCRYPTION_KEY: "ZGlmZmVyZW50LWtleS0xMjM0NTY3ODkwYWJjZGVm" };
     await expect(decryptSecret(wrongEnv, ciphertext)).rejects.toThrow();
   });
 

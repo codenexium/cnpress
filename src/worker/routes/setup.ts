@@ -28,7 +28,7 @@ export function registerSetupRoutes(app: Hono<AppEnv>): void {
 
   app.post("/api/setup", async (c) => {
     if (await isSetupComplete(c.env)) {
-      throw new AppError(409, "already_setup", "CFPress has already been set up");
+      throw new AppError(409, "already_setup", "CNPress has already been set up");
     }
     if (!c.env.SETUP_TOKEN) {
       throw new AppError(
@@ -45,7 +45,7 @@ export function registerSetupRoutes(app: Hono<AppEnv>): void {
 
     const existing = await findUserByEmail(c.env, body.adminEmail);
     const user = existing ?? (await createUser(c.env, { email: body.adminEmail, name: body.adminName, role: "owner" }));
-    // CFPress is single-owner: exactly one active account may reach /admin.
+    // CNPress is single-owner: exactly one active account may reach /admin.
     // Disable any other rows (for example legacy admin accounts) instead of
     // leaving a second credential that could sign in later.
     await run(
@@ -118,7 +118,7 @@ export function registerSetupRoutes(app: Hono<AppEnv>): void {
 
   app.get("/api/setup/check", async (c) => {
     const complete = await isSetupComplete(c.env);
-    const siteName = await getSetting<string>(c.env, "site_name", "CFPress");
+    const siteName = await getSetting<string>(c.env, "site_name", "CNPress");
     return ok(c, { setupComplete: complete, siteName });
   });
 }

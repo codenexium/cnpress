@@ -1160,7 +1160,7 @@ function AiSettings({ data, onSaved }: { data: SettingsData; onSaved: () => void
           <TextInput value={form.baseUrl} onChange={(event) => update("baseUrl", event.target.value)} placeholder={preset.baseUrl} />
         </Field>
       ) : null}
-      <Field label="System prompt" hint="Pre-filled with a CFPress-optimized prompt. Appended to every AI generation request.">
+      <Field label="System prompt" hint="Pre-filled with a CNPress-optimized prompt. Appended to every AI generation request.">
         <TextArea value={form.systemPrompt} onChange={(event) => update("systemPrompt", event.target.value)} rows={5} />
       </Field>
       <div className="form-actions">
@@ -1244,12 +1244,12 @@ function BackupSettings() {
     <>
       <Card title="Export" description="Download a portable backup of content, media, users, plugins, and plugin data.">
         <div className="row">
-          <Button icon={<Download size={15} />} onClick={() => downloadUrl("/api/admin/backup/export?format=zip", "cfpress-backup.zip")}>
+          <Button icon={<Download size={15} />} onClick={() => downloadUrl("/api/admin/backup/export?format=zip", "cnpress-backup.zip")}>
             Export ZIP
           </Button>
           <Button
             icon={<Download size={15} />}
-            onClick={() => downloadUrl("/api/admin/backup/export?format=json", "cfpress-backup.json")}
+            onClick={() => downloadUrl("/api/admin/backup/export?format=json", "cnpress-backup.json")}
           >
             Export JSON
           </Button>
@@ -1259,7 +1259,7 @@ function BackupSettings() {
         </div>
       </Card>
 
-      <Card title="Restore" description="Restore from a .zip or .cfpress-backup.json export.">
+      <Card title="Restore" description="Restore from a .zip or .cnpress-backup.json export.">
         <div className="row" style={{ alignItems: "flex-end" }}>
           <div style={{ flex: 1 }}>
             <Field label="Backup file">
@@ -1416,7 +1416,7 @@ function UpdateConfigForm({ config, onSaved }: { config: UpdateConfigView; onSav
         <TextInput
           value={form.workerName}
           onChange={(e) => setForm({ ...form, workerName: e.target.value })}
-          placeholder="cfpress"
+          placeholder="cnpress"
           disabled={busy === "save"}
         />
         <p className="small muted">The name of the Worker to deploy (defaults to the Worker name in wrangler.jsonc)</p>
@@ -1584,7 +1584,7 @@ function UpdateSettings() {
       <ConfirmDialog
         open={Boolean(applyManifest)}
         title={`Update to ${applyManifest?.version ?? ""}?`}
-        message="CFPress creates a pre-update snapshot, verifies checksums, deploys the Worker, runs migrations, and re-publishes content."
+        message="CNPress creates a pre-update snapshot, verifies checksums, deploys the Worker, runs migrations, and re-publishes content."
         confirmLabel="Update now"
         tone="primary"
         onConfirm={() => void apply()}

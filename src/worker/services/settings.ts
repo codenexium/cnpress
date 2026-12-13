@@ -59,7 +59,7 @@ export async function getSecuritySettings(env: Env): Promise<{ sessionDays: numb
 }
 
 export async function siteName(env: Env): Promise<string> {
-  return getSettingString(env, "site_name", "CFPress");
+  return getSettingString(env, "site_name", "CNPress");
 }
 
 export async function siteTagline(env: Env): Promise<string> {

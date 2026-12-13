@@ -676,7 +676,7 @@ async function applyDesign(
   const proposedTagline = text(site.tagline).trim();
   const proposedDescription = text(site.description).trim();
   const currentName = (await siteName(env)).trim();
-  if (proposedName && (!currentName || currentName === "CFPress")) {
+  if (proposedName && (!currentName || currentName === "CNPress")) {
     await setSetting(env, "site_name", proposedName);
     siteFields.push("site_name");
   }

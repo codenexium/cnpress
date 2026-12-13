@@ -447,7 +447,7 @@ function documentShell(input: {
 <meta property="og:description" content="${description}">
 ${ogImage}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="generator" content="CFPress">
+<meta name="generator" content="CNPress">
 ${input.noindex ? '<meta name="robots" content="noindex,nofollow">' : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -839,5 +839,5 @@ export async function businessContext(env: Env): Promise<Record<string, unknown>
 }
 
 export async function defaultSiteName(env: Env): Promise<string> {
-  return getSetting<string>(env, "site_name", "CFPress");
+  return getSetting<string>(env, "site_name", "CNPress");
 }

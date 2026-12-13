@@ -57,7 +57,7 @@ export function registerBackupRoutes(app: Hono<AppEnv>): void {
     if (format === "zip") {
       return new Response(backupZipStream(c.env, archive), {
         status: 200,
-        headers: downloadHeaders(`cfpress-backup-${new Date().toISOString().slice(0, 10)}.zip`),
+        headers: downloadHeaders(`cnpress-backup-${new Date().toISOString().slice(0, 10)}.zip`),
       });
     }
 
@@ -65,7 +65,7 @@ export function registerBackupRoutes(app: Hono<AppEnv>): void {
     return new Response(payload, {
       status: 200,
       headers: {
-        ...downloadHeaders(`cfpress-backup-${new Date().toISOString().slice(0, 10)}.cfpress-backup.json`),
+        ...downloadHeaders(`cnpress-backup-${new Date().toISOString().slice(0, 10)}.cnpress-backup.json`),
         "Content-Type": "application/json; charset=utf-8",
       },
     });

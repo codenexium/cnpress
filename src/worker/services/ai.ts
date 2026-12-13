@@ -536,7 +536,7 @@ Rules:
 - Do not use {{designTokens.*}}, {{appearance.*}}, or {{site.*}}; use standard utility classes or var(--cf-*) CSS variables. These will be rejected.
 - Valid tag examples: {{component:main-header}}, {{business.name}}, {{media:hero-image}}, {{blog-list}}, {{blog-post:my-post}}
 - Invalid tag examples: {{designTokens.background}}, {{appearance.container}}, {{site.url}}, {{component:nonexistent}}, {{blog-post:nonexistent}}`,
-  plugin: `Return a valid CFPress plugin manifest JSON object with this exact shape:
+  plugin: `Return a valid CNPress plugin manifest JSON object with this exact shape:
 {"slug":"lowercase-hyphen-slug","name":"...","version":"1.0.0","author":"...","description":"...","icon":"puzzle","sidebarMenu":[],"schemaSql":"","endpoints":[],"shortcodes":[],"adminView":{"type":"none"},"aiInstructions":"","settings":{}}
 Rules:
 - Any SQL table or index must start with plg_<slug with underscores>_ and use only CREATE TABLE IF NOT EXISTS, CREATE INDEX IF NOT EXISTS, or ALTER TABLE ... ADD COLUMN.
@@ -668,7 +668,7 @@ export function normalizePlugin(raw: unknown, prompt: string): PluginManifest {
     slug,
     name: stringValue(source.name, slug).slice(0, 160),
     version: stringValue(source.version, "1.0.0"),
-    author: stringValue(source.author, "CFPress AI"),
+    author: stringValue(source.author, "CNPress AI"),
     description: stringValue(source.description).slice(0, 2000),
   };
   const parsed = pluginManifestSchema.safeParse(candidate);
@@ -933,7 +933,7 @@ export async function generateArtifact(env: Env, input: GenerateInput): Promise<
   const context = await siteContext(env);
   const instructions = GENERATION_INSTRUCTIONS[input.kind] ?? GENERATION_INSTRUCTIONS.page;
   const systemPrompt = [
-    "You are CFPress, an expert Cloudflare-native CMS content and plugin generator.",
+    "You are CNPress, an expert Cloudflare-native CMS content and plugin generator.",
     "Reply with a single JSON object and nothing else. Do not wrap it in prose.",
     instructions,
     config.systemPrompt,

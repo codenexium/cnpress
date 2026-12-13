@@ -1,6 +1,6 @@
 # Plugin Specification
 
-## `cfpress-plugin.json` Schema
+## `cnpress-plugin.json` Schema
 
 ```json
 {
@@ -236,7 +236,7 @@ AI handlers run a prompt through the site's configured AI provider (Settings →
 
 ### Customer accounts
 
-If a plugin needs customers or members to log in, do not create them in the core `users` table. Run a standalone identity/session service (or keep read-only customer records in `plg_*` tables) and call it from the plugin. The declarative runtime deliberately cannot mint CFPress sessions for non-owner identities.
+If a plugin needs customers or members to log in, do not create them in the core `users` table. Run a standalone identity/session service (or keep read-only customer records in `plg_*` tables) and call it from the plugin. The declarative runtime deliberately cannot mint CNPress sessions for non-owner identities.
 
 ## Admin Views
 
@@ -249,7 +249,7 @@ Same-origin plugin admin UIs can call the host's generic completion endpoint dir
 
 ```
 POST /api/admin/ai/complete
-x-cfpress-csrf: <session csrf>
+x-cnpress-csrf: <session csrf>
 ```
 
 ```json
@@ -297,8 +297,8 @@ The Worker verifies on install and daily via Cron. Invalid/expired licenses disa
 
 Assets (images, CSS, JS) are uploaded with the plugin ZIP and stored in KV.
 
-- Admin UI files under `admin/` are served at `/_cfpress/plugin-admin/<slug>/<path>`.
-- All other files are served at `/_cfpress/plugin-assets/<slug>/<path>`.
+- Admin UI files under `admin/` are served at `/_cnpress/plugin-admin/<slug>/<path>`.
+- All other files are served at `/_cnpress/plugin-assets/<slug>/<path>`.
 
 Both routes use a short `Cache-Control: public, max-age=300` (admin HTML is
 `no-cache`) because reinstalling or upgrading a plugin rewrites the same KV

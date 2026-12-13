@@ -164,7 +164,7 @@ export async function verifyLicense(
   try {
     const response = await fetch(`${base}${LICENSE_VERIFY_PATH}`, {
       method: "POST",
-      headers: { "content-type": "application/json", "user-agent": `CFPress/${env.CFPRESS_VERSION ?? "0.1.0"}` },
+      headers: { "content-type": "application/json", "user-agent": `CNPress/${env.CNPRESS_VERSION ?? "0.1.0"}` },
       body: JSON.stringify({
         slug: manifest.slug,
         version: manifest.version,

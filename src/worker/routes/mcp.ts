@@ -257,8 +257,8 @@ function requireText(value: unknown, field: string): string {
 }
 
 function assertAllowedPath(path: string, slug: string): void {
-  if (RESERVED_PATHS.has(path)) throw new AppError(409, "reserved_path", `${path} is reserved by CFPress`);
-  if (RESERVED_SLUGS.has(slug)) throw new AppError(409, "reserved_slug", `${slug} is reserved by CFPress`);
+  if (RESERVED_PATHS.has(path)) throw new AppError(409, "reserved_path", `${path} is reserved by CNPress`);
+  if (RESERVED_SLUGS.has(slug)) throw new AppError(409, "reserved_slug", `${slug} is reserved by CNPress`);
 }
 
 function pageView(row: PageRow): Record<string, unknown> {
@@ -797,7 +797,7 @@ export function registerMcpRoutes(app: Hono<AppEnv>): void {
       identity = await authenticate(c);
     } catch (error) {
       const headers = cors(new Headers({ "content-type": "application/json; charset=utf-8" }));
-      headers.set("WWW-Authenticate", 'Bearer realm="cfpress-mcp"');
+      headers.set("WWW-Authenticate", 'Bearer realm="cnpress-mcp"');
       const status = error instanceof AppError ? error.status : 401;
       return new Response(
         JSON.stringify({
@@ -834,12 +834,12 @@ export function registerMcpRoutes(app: Hono<AppEnv>): void {
         protocolVersion: "2025-06-18",
         capabilities: { tools: {} },
         serverInfo: {
-          name: "cfpress",
-          version: c.env.CFPRESS_VERSION ?? "0.1.0",
-          title: "CFPress",
+          name: "cnpress",
+          version: c.env.CNPRESS_VERSION ?? "0.1.0",
+          title: "CNPress",
         },
         instructions:
-          "CFPress is a theme-free CMS. Call get_site_context first, then use components and media slugs that already exist. Generated drafts require an explicit publish_page call.",
+          "CNPress is a theme-free CMS. Call get_site_context first, then use components and media slugs that already exist. Generated drafts require an explicit publish_page call.",
       });
     }
 

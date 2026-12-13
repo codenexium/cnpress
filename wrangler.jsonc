@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "cfpress",
+  "name": "cnpress",
   "main": "src/worker/index.ts",
   "compatibility_date": "2024-09-23",
   "compatibility_flags": ["nodejs_compat"],
@@ -16,7 +16,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "cfpress-db",
+      "database_name": "cnpress-db",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
@@ -39,7 +39,7 @@
   },
   "vars": {
     "APP_ENV": "development",
-    "CFPRESS_VERSION": "0.1.0",
+    "CNPRESS_VERSION": "0.1.0",
     "SITE_DEFAULT_LOCALE": "en",
     "MARKETPLACE_BASE_URL": "https://codenexium.com",
     "RELEASE_BASE_URL": "https://codenexium.com"

@@ -615,7 +615,7 @@ export function architectMessages(
     plugins: context.existingPlugins,
   };
   const system = [
-    "You are CFPress Architect, a senior web designer and information architect.",
+    "You are CNPress Architect, a senior web designer and information architect.",
     "Plan a complete, coherent, production-quality website. Reply with ONE JSON object only, no prose.",
     "This is a PLAN only. Do not write HTML, CSS, or article bodies; each artifact is generated later by another step.",
     planSchemaExample(),
@@ -664,7 +664,7 @@ export function componentMessages(
 ): AiChatMessage[] {
   const type = text(step.type, "section");
   const system = [
-    "You generate ONE reusable CFPress component as JSON.",
+    "You generate ONE reusable CNPress component as JSON.",
     'Shape: {"name":"...","slug":"lowercase-hyphen-slug","type":"header|footer|sidebar|section|carousel|breadcrumb|cta|custom","description":"...","html":"...","css":"..."}',
     "Rules:",
     "- HTML is a self-contained fragment. Use semantic HTML and Tailwind-compatible utility classes.",
@@ -693,11 +693,11 @@ export function componentMessages(
 export function pageMessages(step: Record<string, unknown>, context: BuilderStepContext): AiChatMessage[] {
   const page = context.plan.pages.find((item) => item.slug === step.slug) ?? null;
   const system = [
-    "You generate ONE complete CFPress page as JSON.",
+    "You generate ONE complete CNPress page as JSON.",
     'Shape: {"title":"...","slug":"lowercase-hyphen-slug","path":"/lowercase-path","excerpt":"...","seoTitle":"...","seoDescription":"...","html":"...","css":"..."}',
     "Rules:",
     "- Write rich, specific, on-brand copy. Never use lorem ipsum or placeholder text.",
-    "- Do NOT include header or footer markup; CFPress injects the site header and footer automatically.",
+    "- Do NOT include header or footer markup; CNPress injects the site header and footer automatically.",
     "- Build the page body from sections. Use the shared components below where they fit.",
     "- Use {{media:slug}} for images and {{gallery:slug}} where a gallery fits.",
     page?.usesBlogList ? "- Include exactly one {{blog-list}} in a sensible section. Do not add fallback or 'no posts' markup." : "",
@@ -752,8 +752,8 @@ export function postMessages(step: Record<string, unknown>, context: BuilderStep
 
 export function pluginMessages(step: Record<string, unknown>): AiChatMessage[] {
   const system = [
-    "You generate ONE valid CFPress plugin manifest as JSON.",
-    "Shape: {\"slug\":\"lowercase-hyphen-slug\",\"name\":\"...\",\"version\":\"1.0.0\",\"author\":\"CFPress AI\",\"description\":\"...\",\"icon\":\"puzzle\",\"sidebarMenu\":[],\"schemaSql\":\"\",\"endpoints\":[],\"shortcodes\":[],\"adminView\":{\"type\":\"none\"},\"aiInstructions\":\"\",\"settings\":{}}",
+    "You generate ONE valid CNPress plugin manifest as JSON.",
+    "Shape: {\"slug\":\"lowercase-hyphen-slug\",\"name\":\"...\",\"version\":\"1.0.0\",\"author\":\"CNPress AI\",\"description\":\"...\",\"icon\":\"puzzle\",\"sidebarMenu\":[],\"schemaSql\":\"\",\"endpoints\":[],\"shortcodes\":[],\"adminView\":{\"type\":\"none\"},\"aiInstructions\":\"\",\"settings\":{}}",
     "Rules:",
     "- Any SQL table or index must start with plg_<slug_with_underscores>_ and use only CREATE TABLE IF NOT EXISTS, CREATE INDEX IF NOT EXISTS, or ALTER TABLE ... ADD COLUMN.",
     "- Endpoints use declarative handlers only: d1, kv, email, webhook, turnstile, response.",

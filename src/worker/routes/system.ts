@@ -18,8 +18,8 @@ export function registerSystemRoutes(app: Hono<AppEnv>): void {
     const setupComplete = await getSetting<boolean>(c.env, "setup_complete", false);
     return ok(c, {
       status: db ? "ok" : "degraded",
-      app: "cfpress",
-      version: c.env.CFPRESS_VERSION ?? "0.1.0",
+      app: "cnpress",
+      version: c.env.CNPRESS_VERSION ?? "0.1.0",
       environment: c.env.APP_ENV ?? "production",
       setupComplete,
       database: db,

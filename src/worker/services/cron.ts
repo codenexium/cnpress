@@ -24,7 +24,7 @@ export async function scheduled(env: Env): Promise<void> {
     await run(env.DB, "DELETE FROM email_logs WHERE created_at < ?", timestamp - 90 * DAY);
     await run(env.DB, "DELETE FROM activity_log WHERE created_at < ?", timestamp - 180 * DAY);
   } catch (error) {
-    console.error("CFPress scheduled cleanup failed", error instanceof Error ? error.message : String(error));
+    console.error("CNPress scheduled cleanup failed", error instanceof Error ? error.message : String(error));
   }
 
   const origin = await originFor(env);
@@ -32,13 +32,13 @@ export async function scheduled(env: Env): Promise<void> {
     try {
       await rebuildFeeds(env, origin);
     } catch (error) {
-      console.error("CFPress scheduled feed rebuild failed", error instanceof Error ? error.message : String(error));
+      console.error("CNPress scheduled feed rebuild failed", error instanceof Error ? error.message : String(error));
     }
   }
 
   try {
     await autoUpdateIfAllowed(env, origin);
   } catch (error) {
-    console.error("CFPress scheduled update check failed", error instanceof Error ? error.message : String(error));
+    console.error("CNPress scheduled update check failed", error instanceof Error ? error.message : String(error));
   }
 }

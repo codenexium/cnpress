@@ -6,7 +6,7 @@ import { all, first, getSetting, now, run } from "../db/client";
 import { randomId, utf8 } from "../lib/crypto";
 import { publishEverything } from "./publish";
 
-export const BACKUP_FORMAT = "cfpress-backup";
+export const BACKUP_FORMAT = "cnpress-backup";
 export const BACKUP_VERSION = 1;
 export const SNAPSHOT_PREFIX = "snapshot:";
 
@@ -132,9 +132,9 @@ export async function exportBackup(
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     createdAt: new Date().toISOString(),
-    app: { name: "CFPress", version: env.CFPRESS_VERSION ?? "0.1.0" },
+    app: { name: "CNPress", version: env.CNPRESS_VERSION ?? "0.1.0" },
     site: {
-      name: await getSetting<string>(env, "site_name", "CFPress"),
+      name: await getSetting<string>(env, "site_name", "CNPress"),
       url: await getSetting<string>(env, "site_url", ""),
     },
     data,
@@ -206,7 +206,7 @@ export async function createSnapshot(env: Env, label: string): Promise<{ id: str
   const payload = JSON.stringify(archive);
   await env.KV.put(key, payload, {
     expirationTtl: 60 * 60 * 24 * 30,
-    metadata: { label, version: env.CFPRESS_VERSION ?? "0.1.0", createdAt: Date.now() },
+    metadata: { label, version: env.CNPRESS_VERSION ?? "0.1.0", createdAt: Date.now() },
   });
   await run(
     env.DB,
@@ -240,7 +240,7 @@ export function validateArchive(input: unknown): BackupArchive {
     throw new AppError(400, "invalid_backup", `The backup format must be ${BACKUP_FORMAT}`);
   }
   if (typeof archive.version !== "number" || archive.version > BACKUP_VERSION) {
-    throw new AppError(400, "unsupported_backup", "This backup was created by a newer CFPress version");
+    throw new AppError(400, "unsupported_backup", "This backup was created by a newer CNPress version");
   }
   if (!archive.data || typeof archive.data !== "object") {
     throw new AppError(400, "invalid_backup", "The backup does not contain any data");
@@ -249,8 +249,8 @@ export function validateArchive(input: unknown): BackupArchive {
     format: BACKUP_FORMAT,
     version: archive.version,
     createdAt: typeof archive.createdAt === "string" ? archive.createdAt : new Date().toISOString(),
-    app: archive.app ?? { name: "CFPress", version: "0.1.0" },
-    site: archive.site ?? { name: "CFPress", url: "" },
+    app: archive.app ?? { name: "CNPress", version: "0.1.0" },
+    site: archive.site ?? { name: "CNPress", url: "" },
     data: archive.data,
     pluginSchema: archive.pluginSchema ?? {},
     pluginData: archive.pluginData ?? {},

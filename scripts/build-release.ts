@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-release.ts — Generates the complete CFPress release bundle.
+ * build-release.ts — Generates the complete CNPress release bundle.
  *
  * Outputs:
  *   dist/worker.mjs            — bundled Worker
@@ -106,9 +106,9 @@ const ASSETS_SHA = sha256File(join(DIST, "assets.json"));
 
 const releaseManifest = {
   version: VERSION,
-  changelog: process.env.CFPRESS_CHANGELOG ?? "See GitHub releases for details.",
-  worker_url: `https://github.com/codenexium/cfpress/releases/download/v${VERSION}/worker.mjs`,
-  assets_manifest_url: `https://github.com/codenexium/cfpress/releases/download/v${VERSION}/assets.json`,
+  changelog: process.env.CNPRESS_CHANGELOG ?? "See GitHub releases for details.",
+  worker_url: `https://github.com/codenexium/cnpress/releases/download/v${VERSION}/worker.mjs`,
+  assets_manifest_url: `https://github.com/codenexium/cnpress/releases/download/v${VERSION}/assets.json`,
   migrations: readdirSync(join(ROOT, "migrations"))
     .filter((f) => f.endsWith(".sql"))
     .sort()
@@ -117,7 +117,7 @@ const releaseManifest = {
     worker: WORKER_SHA,
     assets: ASSETS_SHA,
   },
-  min_version: process.env.CFPRESS_MIN_VERSION ?? "",
+  min_version: process.env.CNPRESS_MIN_VERSION ?? "",
   published_at: new Date().toISOString(),
 };
 

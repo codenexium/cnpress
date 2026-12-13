@@ -8,7 +8,7 @@ export default defineConfig({
       miniflare: {
         bindings: {
           SETUP_TOKEN: "test-setup-token-123",
-          CFPRESS_ENCRYPTION_KEY: "dGVzdC1rZXktMTIzNDU2Nzg5MGFiY2RlZg==",
+          CNPRESS_ENCRYPTION_KEY: "dGVzdC1rZXktMTIzNDU2Nzg5MGFiY2RlZg==",
         },
       },
     }),
@@ -19,7 +19,7 @@ export default defineConfig({
       miniflare: {
         bindings: {
           SETUP_TOKEN: "test-setup-token-123",
-          CFPRESS_ENCRYPTION_KEY: "dGVzdC1rZXktMTIzNDU2Nzg5MGFiY2RlZg==",
+          CNPRESS_ENCRYPTION_KEY: "dGVzdC1rZXktMTIzNDU2Nzg5MGFiY2RlZg==",
         },
       },
     }),

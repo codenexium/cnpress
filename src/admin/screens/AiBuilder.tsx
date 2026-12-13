@@ -464,7 +464,7 @@ export function AiBuilderScreen({ id }: { id?: string | undefined }) {
     <div>
       <PageHeader
         title="AI Builder"
-        subtitle="Describe a site once. CFPress plans it, builds every page, and leaves everything in draft until you publish."
+        subtitle="Describe a site once. CNPress plans it, builds every page, and leaves everything in draft until you publish."
       />
 
       {error ? <div className="callout callout-danger">{error}</div> : null}
@@ -487,7 +487,7 @@ export function AiBuilderScreen({ id }: { id?: string | undefined }) {
               <p className="builder-toolbar-sub">
                 {session
                   ? session.summary
-                  : "Describe the site you want, then preview it live as CFPress builds."}
+                  : "Describe the site you want, then preview it live as CNPress builds."}
               </p>
             </div>
             {session ? (

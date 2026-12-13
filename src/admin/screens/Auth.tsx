@@ -19,7 +19,7 @@ export function AuthBrand() {
     <div className="auth-brand">
       <BrandMark />
       <div>
-        <div style={{ fontWeight: 700, letterSpacing: "-0.02em", fontSize: "1.05rem" }}>CFPress</div>
+        <div style={{ fontWeight: 700, letterSpacing: "-0.02em", fontSize: "1.05rem" }}>CNPress</div>
         <div className="small muted">Cloudflare-native publishing</div>
       </div>
     </div>
@@ -31,7 +31,7 @@ export function AuthBrand() {
 export function SetupScreen({ onDone }: { onDone: () => void }) {
   const [form, setForm] = useState({
     setupToken: "",
-    siteName: "My CFPress Site",
+    siteName: "My CNPress Site",
     siteTagline: "",
     adminEmail: "",
     adminName: "Site Owner",
@@ -62,7 +62,7 @@ export function SetupScreen({ onDone }: { onDone: () => void }) {
     <div className="auth-page">
       <div className="auth-card">
         <AuthBrand />
-        <h1 className="auth-title">Set up CFPress</h1>
+        <h1 className="auth-title">Set up CNPress</h1>
         <p className="auth-subtitle">
           Enter the <span className="inline-code">SETUP_TOKEN</span> you configured as a Worker secret to create the
           owner account.
@@ -248,7 +248,7 @@ export function LoginScreen({ siteName, onDone }: { siteName: string; onDone: ()
       <div className="auth-card">
         <AuthBrand />
         <h1 className="auth-title">Sign in</h1>
-        <p className="auth-subtitle">Welcome back to {siteName || "CFPress"}.</p>
+        <p className="auth-subtitle">Welcome back to {siteName || "CNPress"}.</p>
 
         {error ? <div className="callout callout-danger">{error}</div> : null}
         {info ? <div className="callout callout-info">{info}</div> : null}

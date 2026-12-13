@@ -224,7 +224,7 @@ async function sendSmtp(env: Env, config: EmailConfig, message: EmailMessage): P
   ) as unknown as SmtpSocket;
   const client = new SmtpClient(socket);
   const text = message.text ?? htmlToText(message.html);
-  const boundary = `cfpress-${crypto.randomUUID()}`;
+  const boundary = `cnpress-${crypto.randomUUID()}`;
   const messageBody = [
     `From: ${config.fromName ? `${encodeHeader(config.fromName)} <${config.fromEmail}>` : config.fromEmail}`,
     `To: ${message.to}`,
@@ -249,10 +249,10 @@ async function sendSmtp(env: Env, config: EmailConfig, message: EmailMessage): P
 
   try {
     await client.expect("220");
-    await client.command("EHLO cfpress.local", "250");
+    await client.command("EHLO cnpress.local", "250");
     if (secureTransport === "starttls") {
       await client.startTls();
-      await client.command("EHLO cfpress.local", "250");
+      await client.command("EHLO cnpress.local", "250");
     }
     if (config.smtpUsername) {
       if (config.smtpPassword) {

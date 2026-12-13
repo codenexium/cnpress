@@ -25,8 +25,8 @@
 ### Sessions
 
 - KV-backed sessions with 30-day default expiry (configurable).
-- Session token in `cfpress_session` cookie (HttpOnly, Secure, SameSite=Lax).
-- CSRF token in session object; sent via `x-cfpress-csrf` header for mutating requests.
+- Session token in `cnpress_session` cookie (HttpOnly, Secure, SameSite=Lax).
+- CSRF token in session object; sent via `x-cnpress-csrf` header for mutating requests.
 
 ### Account email
 
@@ -38,14 +38,14 @@
 
 ## Encryption at Rest
 
-- `CFPRESS_ENCRYPTION_KEY`: 32-byte base64url key.
+- `CNPRESS_ENCRYPTION_KEY`: 32-byte base64url key.
 - AES-GCM-256 via Web Crypto API.
 - Encrypts: email provider credentials, AI API keys, Cloudflare API tokens, plugin license keys.
 - Ciphertext format: `v1.<iv>.<ciphertext>.<tag>` (base64url).
 
 ## Single-Owner Model
 
-- CFPress has exactly one admin identity: the active `owner` row in `users`. Setup disables every other user row, and the session loader re-checks the owner on every request, so a disabled, deleted, or demoted account loses access immediately.
+- CNPress has exactly one admin identity: the active `owner` row in `users`. Setup disables every other user row, and the session loader re-checks the owner on every request, so a disabled, deleted, or demoted account loses access immediately.
 - Only the active owner may sign in (magic link, OTP, passkey, or recovery code) or authenticate with an API key.
 - Plugin customers and members are **not** core users. They must never be stored in the `users` table, because any active row could otherwise be treated as an administrator.
 
@@ -109,7 +109,7 @@
 
 ### Customer and member identity
 
-Declarative endpoints have only two auth modes: `public` and `admin`. There is no safe way for a plugin to own browser sessions for customers/members inside the core Worker, and those identities must never be written to the core `users` table. If a plugin needs customer accounts (e-commerce, bookings, memberships), run that identity/session/payment surface as a standalone service and call it from the plugin, or keep the plugin's customer records in its own `plg_*` tables without treating them as CFPress logins.
+Declarative endpoints have only two auth modes: `public` and `admin`. There is no safe way for a plugin to own browser sessions for customers/members inside the core Worker, and those identities must never be written to the core `users` table. If a plugin needs customer accounts (e-commerce, bookings, memberships), run that identity/session/payment surface as a standalone service and call it from the plugin, or keep the plugin's customer records in its own `plg_*` tables without treating them as CNPress logins.
 
 ## Headers
 

@@ -79,7 +79,7 @@ export function DashboardScreen() {
       ) : null}
 
       <div className="two-col">
-        <Card title="Generate a page with AI" description="Describe the page you want. CFPress creates a draft you can preview and publish.">
+        <Card title="Generate a page with AI" description="Describe the page you want. CNPress creates a draft you can preview and publish.">
           <form onSubmit={generatePage}>
             <TextArea
               value={prompt}

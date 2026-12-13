@@ -19,7 +19,9 @@ export interface Env {
   EMAIL?: EmailBinding;
   APP_ENV?: string;
   DEV_AUTO_LOGIN?: string;
-  CFPRESS_VERSION?: string;
+  CNPRESS_VERSION?: string;
+  CNPRESS_ENCRYPTION_KEY?: string;
+  /** @deprecated Pre-rename binding. Only read as a fallback during upgrade. */
   CFPRESS_ENCRYPTION_KEY?: string;
   SETUP_TOKEN?: string;
   SITE_DEFAULT_LOCALE?: string;

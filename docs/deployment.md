@@ -6,7 +6,7 @@
 2. Click the **Deploy to Cloudflare** button in the README.
 3. Authorize Cloudflare to create the Worker, D1 database, and KV namespace.
 4. Set the required secrets in the Cloudflare dashboard:
-   - `CFPRESS_ENCRYPTION_KEY` — 32-byte base64url key (generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`)
+   - `CNPRESS_ENCRYPTION_KEY` — 32-byte base64url key (generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`)
    - `SETUP_TOKEN` — one-time setup token (generate with `node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"`)
 5. Open the Worker URL, go to `/admin/setup`, and paste the `SETUP_TOKEN`.
 
@@ -21,7 +21,7 @@ pnpm deploy
 Set secrets via `wrangler secret put`:
 
 ```bash
-wrangler secret put CFPRESS_ENCRYPTION_KEY
+wrangler secret put CNPRESS_ENCRYPTION_KEY
 wrangler secret put SETUP_TOKEN
 ```
 
@@ -29,7 +29,7 @@ wrangler secret put SETUP_TOKEN
 
 1. In Cloudflare dashboard, add your domain to the Worker's **Routes** (e.g., `example.com/*`).
 2. Add a CNAME record in DNS pointing your domain to the Worker.
-3. In CFPress Admin → Settings → Account & Security, set the **Canonical Host** to your domain.
+3. In CNPress Admin → Settings → Account & Security, set the **Canonical Host** to your domain.
 4. The Worker will 301-redirect all other hosts to the canonical host.
 
 ## Cache Rules for `/media/*`
@@ -48,7 +48,7 @@ This ensures media files are cached at the edge while content pages remain dynam
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `APP_ENV` | No | `production` | Environment name |
-| `CFPRESS_VERSION` | No | `0.1.0` | Current version |
+| `CNPRESS_VERSION` | No | `0.1.0` | Current version |
 | `SITE_DEFAULT_LOCALE` | No | `en` | Default locale |
 | `MARKETPLACE_BASE_URL` | No | `https://codenexium.com` | Plugin marketplace base URL |
 | `RELEASE_BASE_URL` | No | `https://codenexium.com` | Auto-update manifest base URL |

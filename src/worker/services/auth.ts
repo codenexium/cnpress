@@ -33,7 +33,7 @@ export async function toAuthUser(row: UserRow): Promise<AuthUser> {
 }
 
 /**
- * CFPress is a single-owner CMS. Only the active owner account may hold an
+ * CNPress is a single-owner CMS. Only the active owner account may hold an
  * admin session or use an admin API key. Plugin customers/members must never
  * be stored in the core `users` table.
  */
@@ -277,7 +277,7 @@ export function assertCsrf(c: Context<AppEnv>): void {
   const method = c.req.method.toUpperCase();
   if (["GET", "HEAD", "OPTIONS"].includes(method)) return;
   const session = c.get("session");
-  const supplied = c.req.header("x-cfpress-csrf") ?? "";
+  const supplied = c.req.header("x-cnpress-csrf") ?? "";
   if (!session || !constantTimeEqual(session.csrf, supplied)) {
     throw new AppError(403, "csrf_failed", "Invalid CSRF token");
   }

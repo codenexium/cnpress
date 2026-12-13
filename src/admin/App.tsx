@@ -103,14 +103,14 @@ function Root() {
         current ? { ...current, authenticated: false, user: null, csrf: null } : current,
       );
     };
-    window.addEventListener("cfpress:unauthorized", handler);
-    return () => window.removeEventListener("cfpress:unauthorized", handler);
+    window.addEventListener("cnpress:unauthorized", handler);
+    return () => window.removeEventListener("cnpress:unauthorized", handler);
   }, []);
 
   if (loading) {
     return (
       <div className="auth-page">
-        <Spinner label="Loading CFPress" />
+        <Spinner label="Loading CNPress" />
       </div>
     );
   }
@@ -202,7 +202,7 @@ function Shell({ session, onSessionChange }: { session: SessionInfo; onSessionCh
       // `/admin` is a prefix of every admin route, so match it exactly.
       if (target === "/admin") return current === "/admin";
       return current === target || current.startsWith(`${target}/`);
-    })?.label ?? "CFPress";
+    })?.label ?? "CNPress";
   }, [path, nav, systemNav, pluginNav]);
 
   function isActive(item: NavItem): boolean {
@@ -221,7 +221,7 @@ function Shell({ session, onSessionChange }: { session: SessionInfo; onSessionCh
             <path d="M13 12h11a5 5 0 0 1 0 10h-6l-5 5V12Z" fill="#fff" />
             <circle cx="27" cy="27" r="3" fill="#A5B4FC" />
           </svg>
-          <span>CFPress</span>
+          <span>CNPress</span>
         </div>
 
         <nav aria-label="Main">
@@ -292,7 +292,7 @@ function Shell({ session, onSessionChange }: { session: SessionInfo; onSessionCh
           >
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <strong>CFPress</strong>
+          <strong>CNPress</strong>
           <span />
         </div>
         <header className="topbar">

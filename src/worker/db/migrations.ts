@@ -39,15 +39,28 @@ function isBenignMigrationError(error: unknown): boolean {
 async function applyMigrations(db: D1Database): Promise<void> {
   await db
     .prepare(
-      `CREATE TABLE IF NOT EXISTS _cfpress_migrations (
+      `CREATE TABLE IF NOT EXISTS _cnpress_migrations (
         version TEXT PRIMARY KEY,
         applied_at INTEGER NOT NULL
       )`,
     )
     .run();
 
+  // Adopt the pre-rename ledger once, so an existing database does not try to
+  // re-run its schema against tables that are already populated.
+  try {
+    await db
+      .prepare(
+        "INSERT OR IGNORE INTO _cnpress_migrations (version, applied_at) SELECT version, applied_at FROM _cfpress_migrations",
+      )
+      .run();
+    await db.prepare("DROP TABLE IF EXISTS _cfpress_migrations").run();
+  } catch {
+    // Fresh installations have no legacy ledger.
+  }
+
   const applied = await db
-    .prepare("SELECT version FROM _cfpress_migrations")
+    .prepare("SELECT version FROM _cnpress_migrations")
     .all<{ version: string }>();
   const done = new Set((applied.results ?? []).map((row) => row.version));
 
@@ -63,7 +76,7 @@ async function applyMigrations(db: D1Database): Promise<void> {
       }
     }
     await db
-      .prepare("INSERT OR REPLACE INTO _cfpress_migrations (version, applied_at) VALUES (?, ?)")
+      .prepare("INSERT OR REPLACE INTO _cnpress_migrations (version, applied_at) VALUES (?, ?)")
       .bind(migration.name, Date.now())
       .run();
   }
@@ -91,7 +104,7 @@ export function ensureMigrations(db: D1Database): Promise<void> {
 export async function appliedMigrations(db: D1Database): Promise<string[]> {
   try {
     const rows = await db
-      .prepare("SELECT version FROM _cfpress_migrations ORDER BY version")
+      .prepare("SELECT version FROM _cnpress_migrations ORDER BY version")
       .all<{ version: string }>();
     return (rows.results ?? []).map((row) => row.version);
   } catch {

@@ -32,7 +32,7 @@ interface RequestOptions {
 }
 
 function notifyUnauthorized(): void {
-  window.dispatchEvent(new CustomEvent("cfpress:unauthorized"));
+  window.dispatchEvent(new CustomEvent("cnpress:unauthorized"));
 }
 
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -46,7 +46,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
     body = JSON.stringify(options.body);
   }
   if (method !== "GET" && csrfToken) {
-    headers.set("x-cfpress-csrf", csrfToken);
+    headers.set("x-cnpress-csrf", csrfToken);
   }
 
   const response = await fetch(path, {

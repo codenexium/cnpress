@@ -91,7 +91,7 @@ export const appearanceSchema = z.object({
 
 export const emailConfigSchema = z.object({
   provider: z.enum(EMAIL_PROVIDERS).default("none"),
-  fromName: z.string().max(120).default("CFPress"),
+  fromName: z.string().max(120).default("CNPress"),
   fromEmail: z.string().email().or(z.literal("")).default(""),
   replyTo: z.string().email().or(z.literal("")).default(""),
   apiKey: z.string().max(500).default(""),

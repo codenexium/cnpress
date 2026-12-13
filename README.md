@@ -1,17 +1,17 @@
-# CFPress
+# CNPress
 
 > A 100% Cloudflare-native, theme-free, AI-native CMS.
 
-CFPress is a modern publishing platform built entirely on Cloudflare Workers, D1, KV, and Workers AI. It replaces WordPress with a developer-first approach: no PHP, no monolithic runtime, no theme constraints.
+CNPress is a modern publishing platform built entirely on Cloudflare Workers, D1, KV, and Workers AI. It replaces WordPress with a developer-first approach: no PHP, no monolithic runtime, no theme constraints.
 
 **Deploy to Cloudflare (primary):**
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/codenexium/cfpress)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/codenexium/cnpress)
 
 ---
 
-## Why CFPress?
+## Why CNPress?
 
-| Traditional CMS | CFPress |
+| Traditional CMS | CNPress |
 |---|---|
 | PHP + MySQL + Redis | Workers + D1 + KV + Workers AI |
 | Themes + templates | Components + tags + design tokens |
@@ -117,7 +117,7 @@ pnpm format           # prettier
 ## Documentation
 
 - [Deployment](docs/deployment.md) — 1-click Deploy to Cloudflare, custom domain DNS, cache rules
-- [Plugin Specification](docs/plugin-spec.md) — `cfpress-plugin.json` schema, `plg_*` SQL rules, shortcodes, marketplace contract
+- [Plugin Specification](docs/plugin-spec.md) — `cnpress-plugin.json` schema, `plg_*` SQL rules, shortcodes, marketplace contract
 - [Security](docs/security.md) — passkeys, recovery codes, encryption keys, auto-update token scopes
 
 ---
@@ -128,9 +128,9 @@ pnpm format           # prettier
 
 | Secret | Purpose |
 |---|---|
-| `CFPRESS_ENCRYPTION_KEY` | 32-byte base64url key for AES-GCM secrets |
+| `CNPRESS_ENCRYPTION_KEY` | 32-byte base64url key for AES-GCM secrets |
 | `SETUP_TOKEN` | One-time token to initialize the site |
-| `CFPRESS_VERSION` | Current version (updated by CI on tag) |
+| `CNPRESS_VERSION` | Current version (updated by CI on tag) |
 
 ### Optional Bindings
 
@@ -154,9 +154,9 @@ pnpm format           # prettier
 
 ## Plugin System
 
-Plugins are declarative JSON manifests with optional ZIP assets. Place plugin source at `../plugin/<slug>/` (outside `cfpress-main/`), build a ZIP, and upload via **Admin → Plugins**.
+Plugins are declarative JSON manifests with optional ZIP assets. Place plugin source at `../plugin/<slug>/` (outside `cnpress-main/`), build a ZIP, and upload via **Admin → Plugins**.
 
-Example manifest (`../plugin/contact-forms/cfpress-plugin.json` — v1.1.0):
+Example manifest (`../plugin/contact-forms/cnpress-plugin.json` — v1.1.0):
 
 ```json
 {
@@ -178,14 +178,14 @@ Example manifest (`../plugin/contact-forms/cfpress-plugin.json` — v1.1.0):
     { "method": "POST", "path": "/settings", "auth": "admin", "handler": { "type": "kv", "operation": "put", "key": "settings" } }
   ],
   "shortcodes": [
-    { "name": "contact-form", "description": "Render a contact form. Renders the form matching its slug, or your first form. Example: {{plugin:contact-forms/contact-form}}", "html": "<div class=\"cf-contact-form-wrapper\" id=\"cf-contact-form\" data-form-slug=\"contact\">\n  <div class=\"cf-contact-form-loading\">Loading form...</div>\n  <div class=\"cf-contact-form-content\" style=\"display:none\"></div>\n  <div class=\"cf-contact-form-success\" style=\"display:none\">\n    <div class=\"cf-contact-form-message\">Thank you! Your message has been sent.</div>\n  </div>\n  <div class=\"cf-contact-form-error\" style=\"display:none\">\n    <div class=\"cf-contact-form-message cf-contact-form-error-msg\">Failed to send. Please try again.</div>\n  </div>\n</div>\n<script src=\"/_cfpress/plugin-assets/contact-forms/form.js\" data-form-slug=\"contact\"></script>", "css": ".cf-contact-form-wrapper{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:1rem}.cf-contact-form-loading{color:var(--cf-muted);font-size:0.9rem}.cf-contact-form-content{margin-top:1rem}.cf-contact-form{display:flex;flex-direction:column;gap:0.75rem;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:0.75rem;padding:1.5rem}.cf-contact-form label{font-size:0.85rem;font-weight:600;color:var(--cf-slate);margin-bottom:0.25rem;display:block}.cf-contact-form input, .cf-contact-form textarea, .cf-contact-form select{width:100%;padding:0.6rem 0.8rem;border:1px solid var(--cf-border);border-radius:0.5rem;background:var(--cf-background);color:var(--cf-slate);font-size:0.9rem;box-sizing:border-box}.cf-contact-form input:focus, .cf-contact-form textarea:focus, .cf-contact-form select:focus{outline:none;border-color:var(--cf-primary)}.cf-contact-form button{background:var(--cf-primary);color:#fff;border:none;border-radius:0.5rem;padding:0.75rem 1.5rem;font-size:0.9rem;font-weight:600;cursor:pointer}.cf-contact-form button:hover{opacity:0.9}.cf-contact-form .cf-field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media (max-width:640px){.cf-contact-form .cf-field-row{grid-template-columns:1fr}}.cf-contact-form-message{padding:1rem;background:var(--cf-success);color:#fff;border-radius:0.5rem;margin-top:1rem}.cf-contact-form-error-msg{background:var(--cf-danger);color:#fff}", "js": "" }
+    { "name": "contact-form", "description": "Render a contact form. Renders the form matching its slug, or your first form. Example: {{plugin:contact-forms/contact-form}}", "html": "<div class=\"cf-contact-form-wrapper\" id=\"cf-contact-form\" data-form-slug=\"contact\">\n  <div class=\"cf-contact-form-loading\">Loading form...</div>\n  <div class=\"cf-contact-form-content\" style=\"display:none\"></div>\n  <div class=\"cf-contact-form-success\" style=\"display:none\">\n    <div class=\"cf-contact-form-message\">Thank you! Your message has been sent.</div>\n  </div>\n  <div class=\"cf-contact-form-error\" style=\"display:none\">\n    <div class=\"cf-contact-form-message cf-contact-form-error-msg\">Failed to send. Please try again.</div>\n  </div>\n</div>\n<script src=\"/_cnpress/plugin-assets/contact-forms/form.js\" data-form-slug=\"contact\"></script>", "css": ".cf-contact-form-wrapper{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:1rem}.cf-contact-form-loading{color:var(--cf-muted);font-size:0.9rem}.cf-contact-form-content{margin-top:1rem}.cf-contact-form{display:flex;flex-direction:column;gap:0.75rem;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:0.75rem;padding:1.5rem}.cf-contact-form label{font-size:0.85rem;font-weight:600;color:var(--cf-slate);margin-bottom:0.25rem;display:block}.cf-contact-form input, .cf-contact-form textarea, .cf-contact-form select{width:100%;padding:0.6rem 0.8rem;border:1px solid var(--cf-border);border-radius:0.5rem;background:var(--cf-background);color:var(--cf-slate);font-size:0.9rem;box-sizing:border-box}.cf-contact-form input:focus, .cf-contact-form textarea:focus, .cf-contact-form select:focus{outline:none;border-color:var(--cf-primary)}.cf-contact-form button{background:var(--cf-primary);color:#fff;border:none;border-radius:0.5rem;padding:0.75rem 1.5rem;font-size:0.9rem;font-weight:600;cursor:pointer}.cf-contact-form button:hover{opacity:0.9}.cf-contact-form .cf-field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media (max-width:640px){.cf-contact-form .cf-field-row{grid-template-columns:1fr}}.cf-contact-form-message{padding:1rem;background:var(--cf-success);color:#fff;border-radius:0.5rem;margin-top:1rem}.cf-contact-form-error-msg{background:var(--cf-danger);color:#fff}", "js": "" }
   ],
   "sidebarMenu": [
     { "label": "Forms", "icon": "mail", "route": "/forms" },
     { "label": "Submissions", "icon": "inbox", "route": "/submissions" },
     { "label": "Settings", "icon": "settings", "route": "/settings" }
   ],
-  "adminView": { "type": "iframe", "url": "/_cfpress/plugin-admin/contact-forms/index.html", "height": 720 }
+  "adminView": { "type": "iframe", "url": "/_cnpress/plugin-admin/contact-forms/index.html", "height": 720 }
 }
 ```
 
@@ -207,7 +207,7 @@ Example manifest (`../plugin/contact-forms/cfpress-plugin.json` — v1.1.0):
 
 ## Backup & Restore
 
-Export: `GET /api/admin/backup/export?format=zip` → `.cfpress-backup.zip`
+Export: `GET /api/admin/backup/export?format=zip` → `.cnpress-backup.zip`
 
 Contents:
 - Core tables: pages, posts, components, media, galleries, users, settings, plugins, api_keys, activity_log

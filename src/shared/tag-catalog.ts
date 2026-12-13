@@ -1,5 +1,5 @@
 /**
- * Single source of truth for CFPress template tags.
+ * Single source of truth for CNPress template tags.
  *
  * Consumed by the Tags reference screen and by every AI Builder prompt so the
  * documented syntax and the generated syntax can never drift apart.
