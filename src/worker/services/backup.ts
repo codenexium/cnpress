@@ -7,6 +7,8 @@ import { randomId, utf8 } from "../lib/crypto";
 import { publishEverything } from "./publish";
 
 export const BACKUP_FORMAT = "cnpress-backup";
+/** Pre-rename archives stay restorable so upgrades do not strand user backups. */
+export const LEGACY_BACKUP_FORMAT = "cfpress-backup";
 export const BACKUP_VERSION = 1;
 export const SNAPSHOT_PREFIX = "snapshot:";
 
@@ -236,7 +238,7 @@ export function validateArchive(input: unknown): BackupArchive {
     throw new AppError(400, "invalid_backup", "The backup must be a JSON object");
   }
   const archive = input as Partial<BackupArchive>;
-  if (archive.format !== BACKUP_FORMAT) {
+  if (archive.format !== BACKUP_FORMAT && archive.format !== LEGACY_BACKUP_FORMAT) {
     throw new AppError(400, "invalid_backup", `The backup format must be ${BACKUP_FORMAT}`);
   }
   if (typeof archive.version !== "number" || archive.version > BACKUP_VERSION) {
